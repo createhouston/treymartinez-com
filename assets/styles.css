@@ -333,3 +333,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   *,*:before,*:after{transition:none !important;animation:none !important}
 }
 .rc .kind{white-space:nowrap}
+
+/* proof quote */
+.quote{position:relative;margin:12px 0 0;border:1px solid #2a2a2a;border-left:3px solid var(--accent-yellow);background:linear-gradient(135deg,rgba(22,163,74,.08),transparent 60%),var(--card);border-radius:18px;padding:18px 20px 16px 22px}
+.quote .qm{position:absolute;top:6px;right:16px;font-family:var(--display);font-size:64px;line-height:1;color:rgba(250,204,21,.35)}
+.quote blockquote{margin:0;font-size:16px;line-height:1.5;color:#ececE8;max-width:92%}
+.quote figcaption{display:flex;align-items:center;gap:9px;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-yellow)}
+.quote .qb{width:18px;height:2px;background:var(--green);display:inline-block}
