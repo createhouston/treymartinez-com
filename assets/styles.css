@@ -430,7 +430,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 }
 
 /* fresh real photos (Dec 19 2026 uploads) */
-.portrait img{object-position:50% 22%}
 .about{grid-template-columns:minmax(0,7fr) minmax(0,6fr)}
 .about-photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .about-ph{position:relative;aspect-ratio:4/5}
