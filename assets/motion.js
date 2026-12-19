@@ -40,7 +40,7 @@
   if (nav) gsap.fromTo(nav, { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', clearProps: 'transform,opacity' });
 
   // staggered reveals
-  var revealSel = '.sec-head, .feature, .row, .rc, .sc, .proof, .news, .cta-card, .day, .ty-card, footer .f-top, footer .wordmark';
+  var revealSel = '.stage-head, .ladder, .way, .drops-link, .sec-head, .feature, .row, .rc, .sc, .proof, .news, .cta-card, .day, .ty-card, footer .f-top, footer .wordmark';
   var targets = gsap.utils.toArray(revealSel).filter(function (el) {
     return el.getBoundingClientRect().top > window.innerHeight * 0.92;
   });
