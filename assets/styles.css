@@ -255,3 +255,81 @@ footer{margin-top:80px;padding-bottom:26px}
   .ty-cover{border-right:0;border-bottom:1px solid var(--line);min-height:0;aspect-ratio:16/10}
   .ty-actions .btn{width:100%;justify-content:space-between}
 }
+
+/* ===== Yellow accent + depth pass ===== */
+:root{
+  --accent-green:#16A34A; --accent-yellow:#FACC15; --accent-yellow-deep:#EAB308; --accent-yellow-soft:rgba(250,204,21,.14);
+}
+body{position:relative}
+.glow{position:fixed;inset:-20% -10% auto -10%;height:120vh;z-index:-1;pointer-events:none;will-change:transform;
+  background:
+    radial-gradient(38% 34% at 18% 12%,rgba(22,163,74,.10),transparent 70%),
+    radial-gradient(34% 30% at 86% 22%,rgba(250,204,21,.08),transparent 70%),
+    radial-gradient(40% 30% at 50% 90%,rgba(22,163,74,.06),transparent 70%)}
+.scroll-progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:100;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#16A34A,#FACC15);pointer-events:none}
+
+/* status pill: yellow with dark ink */
+.status{background:var(--accent-yellow);border-color:var(--accent-yellow);color:#0a0a0a;font-weight:600}
+.status .dot{background:#0a0a0a;box-shadow:0 0 0 4px rgba(10,10,10,.14)}
+
+/* portrait: yellow badge ring accent */
+.portrait{border-color:#2a2a2a;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.badge{box-shadow:0 0 0 3px var(--accent-yellow),0 10px 30px rgba(0,0,0,.45)}
+
+/* chips: alternate dot colors */
+.chips{border-color:#2a2a2a}
+.chips span:nth-child(2n+1):before{background:var(--accent-yellow)}
+.chips span:first-child:before{display:none}
+
+/* feature card */
+.feature{border-color:#2c2c2c;background:
+  radial-gradient(90% 70% at 85% 0%,rgba(250,204,21,.09),transparent 65%),
+  radial-gradient(120% 90% at 20% 0%,#17251b 0%,#111 55%,#0e0e0e 100%)}
+.feature .top .arrow{background:var(--accent-yellow);color:#0a0a0a}
+.days-mini span:first-child{background:var(--accent-yellow);border-color:var(--accent-yellow);color:#0a0a0a}
+.days-mini span:first-child b{color:#0a0a0a;font-weight:700}
+.cal .lbl{color:var(--accent-yellow);border-color:rgba(250,204,21,.7)}
+.cal .grid5 div.hl{background:var(--accent-yellow);color:#0a0a0a;box-shadow:none}
+.spark.s1{color:var(--accent-yellow)}
+
+/* section numbers alternate */
+section:nth-of-type(even) .sec-head .num{color:var(--accent-yellow)}
+
+/* cards: crisp borders, hover brighten */
+.row,.rc,.sc,.news,.proof,.day,.count div,.ty-card{border-color:#2a2a2a}
+.rc .kind{color:#d4d4cf}
+.rc[id="leak"] .kind,.rc[id="system"] .kind{display:inline-flex;align-self:flex-start;background:var(--accent-yellow);color:#0a0a0a;padding:3px 8px;border-radius:6px;font-weight:600}
+.rc .thumb.ph .kwbig,.day .thumb.ph .kwbig,.ty-cover.ph .kwbig{color:var(--accent-yellow)}
+
+/* pills */
+.pill.g{background:var(--accent-yellow);border-color:var(--accent-yellow);color:#0a0a0a;font-weight:600}
+.pill{border-color:#3a3a3a}
+.ty-pending .pill{background:var(--accent-yellow);border-color:var(--accent-yellow);color:#0a0a0a;font-weight:600}
+
+/* countdown: yellow numbers */
+.count b{color:var(--accent-yellow)}
+.day .meta .d{background:var(--accent-yellow);color:#0a0a0a;padding:3px 7px;border-radius:6px;font-weight:700}
+
+/* proof */
+.proof{background:linear-gradient(135deg,rgba(250,204,21,.07),transparent 55%),var(--card)}
+
+/* social: second card icon yellow */
+.social .sc:nth-child(2) .ic{background:var(--accent-yellow);color:#0a0a0a}
+
+/* focus */
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-yellow);outline-offset:3px}
+
+@media (hover:hover){
+  .feature,.row,.rc,.sc,.day,.ty-card,.news,.proof{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
+  .feature:hover,.rc:hover,.sc:hover,.day:hover,.ty-card:hover{transform:translateY(-4px);border-color:rgba(250,204,21,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .row:hover{transform:translateY(-2px);border-color:rgba(22,163,74,.6)}
+  .btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s}
+  .btn:hover{transform:translateY(-1px)}
+}
+.btn:active{transform:scale(.97)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none !important;animation:none !important}
+}
+.rc .kind{white-space:nowrap}
