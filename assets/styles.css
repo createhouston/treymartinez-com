@@ -451,3 +451,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .social .sc b{font-size:24px}
 }
 .suite img,.suite-hero img{aspect-ratio:auto;object-fit:cover;height:auto}
+
+/* bold 3D mockups (Dec 19 2026) */
+.suite{background:radial-gradient(120% 90% at 50% 20%,#16271b 0%,#0a0a0a 70%)}
+.suite-hero{background:radial-gradient(120% 90% at 50% 20%,#16271b 0%,#0a0a0a 70%)}
+.suite img,.suite-hero img{padding:10px 6px 0;box-sizing:border-box}
+.suite img{padding-bottom:78px}
+@media (max-width:560px){.suite img{padding-bottom:104px}}
+.rc .thumb img.mock3d{object-fit:contain;object-position:center}
+.rc#revive .cta{flex-wrap:wrap;justify-content:flex-start}
