@@ -30,6 +30,12 @@ var GHL_WEBHOOK_URL = "";
         { label: "Bonus: Revenue OS Snapshot", href: "https://affiliates.gohighlevel.com/?fp_ref=fitterdocs74&share=UAKhAaMtqiyqNJVUr5lp", external: true, ghost: true }
       ]
     },
+    vsl: {
+      key: "vsl", kw: "", title: "Your Free Resources", kind: "LEAK · REVIVE · SKILLS",
+      thumb: "../assets/media/hero-bundle-3d-bold.webp",
+      blurb: "While you wait for the call, grab the free tools: the Lead-Leak Self-Audit, the Old Estimates Revival Playbook, and the Home-Service AI Skills Pack.",
+      downloads: [{ label: "See all free resources", href: "../free-resources/" }]
+    },
     skills: {
       key: "skills", kw: "SKILLS", title: "Home-Service AI Skills Pack", kind: "5 runnable AI skills · Keyword SKILLS",
       thumb: "../assets/media/card-skills-3d-bold.webp",
@@ -201,6 +207,9 @@ var GHL_WEBHOOK_URL = "";
     modal.querySelector("#fm-thumb").alt = a.title;
     modal.querySelector("#fm-kind").textContent = a.kind;
     modal.querySelector("#fm-title").textContent = a.title;
+    modal.querySelector(".fm-step").textContent = a.key === "vsl" ? "Step 2 of 2: Where should we send your Blueprint details?" : "Step 2 of 2: Where should we send your copy?";
+    modal.querySelector(".fm-submit").innerHTML = (a.key === "vsl" ? "Get my Revenue Growth Blueprint " : "Send me my copy ") + ICO_DL;
+    modal.querySelector(".fm-res").hidden = a.key === "vsl";
     var form = modal.querySelector("#fm-form");
     form.querySelector('[name="asset"]').value = a.key;
     var at = attribution();
@@ -260,6 +269,13 @@ var GHL_WEBHOOK_URL = "";
       ['#revive .cta a[href*="old-estimates-revival-playbook"]', "revive"],
       ['#skills .cta a[href*="home-service-ai-skills"]', "skills"]
     ];
+    document.querySelectorAll("[data-vsl-optin]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        openModal("vsl", a);
+      });
+    });
     map.forEach(function (pair) {
       document.querySelectorAll(pair[0]).forEach(function (a) {
         a.setAttribute("data-optin", pair[1]);
@@ -280,6 +296,9 @@ var GHL_WEBHOOK_URL = "";
     var key = (new URLSearchParams(location.search).get("asset") || "").toLowerCase();
     if (!ASSETS[key]) { try { key = sessionStorage.getItem("tm_freebie_asset") || ""; } catch (e) {} }
     if (!ASSETS[key]) key = "leak";
+    document.body.setAttribute("data-asset", key);
+    document.querySelectorAll("[data-vsl-only]").forEach(function (el) { el.hidden = key !== "vsl"; });
+    document.querySelectorAll("[data-freebie-only]").forEach(function (el) { el.hidden = key === "vsl"; });
     var a = ASSETS[key];
     document.querySelectorAll("[data-asset-title]").forEach(function (el) { el.textContent = a.title; });
     document.querySelectorAll("[data-asset-kind]").forEach(function (el) { el.textContent = a.kind; });

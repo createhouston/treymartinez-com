@@ -540,3 +540,43 @@ html.fm-open,html.fm-open body{overflow:hidden}
 .cf-dl .ty-cover{background:radial-gradient(120% 90% at 50% 20%,#16271b 0%,#0a0a0a 70%)}
 .cf-dl .ty-cover img{object-fit:contain;object-position:center;padding:10px;box-sizing:border-box}
 @media (max-width:560px){.vsec-head{flex-direction:column;align-items:flex-start;gap:3px}.vslot figcaption{flex-direction:column;gap:4px}}
+
+/* ===== Dedicated VSL landing page (/vsl/) ===== */
+.vsl-page .nav,.vsl-wrap,.vsl-page footer.wrap{max-width:760px}
+.vsl-wrap{--col:760px}
+.vsl-hero{padding-top:34px;text-align:center}
+.vsl-h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,8.4vw,76px);line-height:.94;margin:18px 0 0;text-transform:uppercase;letter-spacing:.005em}
+.vsl-h1 span{color:var(--green)}
+.vsl-sub{margin:16px auto 0;max-width:600px;color:#c9c9c4;font-size:16px;line-height:1.55}
+.vsl-player{margin-top:24px;text-align:left}
+.vsl-cta-row{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px}
+.vsl-cta{font-size:14px;padding:15px 10px 15px 24px}
+.vsl-cta .ico{width:30px;height:30px}
+.vsl-cta .ico svg{width:14px;height:14px}
+.vsl-cta-row small{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted)}
+.vsl-proof{margin-top:40px;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:24px 22px;text-align:center}
+.vsl-proof-big{font-family:var(--display);font-size:clamp(40px,9vw,64px);line-height:1;color:var(--ink)}
+.vsl-proof-big span{color:var(--green)}
+.vsl-proof p{margin:12px auto 8px;max-width:560px;color:#cfcfca;font-size:15px;line-height:1.55}
+.vsl-proof small{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.vsl-fit{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vsl-fit>div{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:18px}
+.vsl-fit h3{font-family:var(--display);font-weight:400;font-size:24px;margin:0 0 10px;text-transform:uppercase}
+.vsl-fit ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.vsl-fit li{position:relative;padding-left:18px;color:#c4c4bf;font-size:14px;line-height:1.45}
+.vsl-fit li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.vsl-fit>div+div li:before{background:#525252}
+.vsl-trades{margin:14px 0 0;text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+.vsl-bio{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:24px;padding:18px}
+.vsl-bio img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+.vsl-bio .num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--green)}
+.vsl-bio h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;margin:6px 0 4px;text-transform:uppercase}
+.vsl-role{margin:0 0 10px !important;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d6d6d1}
+.vsl-bio p{margin:0;color:#bdbdb8;font-size:14.5px;line-height:1.55}
+.vsl-close{text-align:center;border:1px solid rgba(22,163,74,.35);background:radial-gradient(120% 120% at 50% 0%,rgba(22,163,74,.14),var(--card) 70%);border-radius:26px;padding:30px 22px}
+.vsl-close h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,7vw,46px);line-height:1;margin:0 0 10px;text-transform:uppercase}
+.vsl-close p{margin:0 auto 18px;max-width:520px;color:#c4c4bf;font-size:15px;line-height:1.5}
+@media (max-width:560px){.vsl-fit{grid-template-columns:1fr}.vsl-bio{grid-template-columns:110px 1fr;gap:14px;padding:14px}.vsl-bio h2{font-size:28px}.vsl-cta{width:100%;justify-content:space-between}}
+[hidden]{display:none !important}
+@media (max-width:560px){.vsl-hero .status{white-space:normal;text-align:center;line-height:1.4;border-radius:18px;max-width:100%}}
+@media (min-width:561px) and (max-height:1000px){.vsl-player{max-width:500px;margin-left:auto;margin-right:auto}.vsl-hero{padding-top:22px}.vsl-player{margin-top:18px}}
