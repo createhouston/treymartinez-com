@@ -6,7 +6,7 @@ Public source for the new **Trey Martinez** website. It is published as a previe
 
 | Surface | Where it lives today | URLs |
 |---|---|---|
-| Live domain | GoHighLevel (hosts the live `$47` checkout and thank-you page) | `https://treymartinez.com`, checkout: `https://treymartinez.com/roofing-recovery-kit-checkout`, thank-you: `https://treymartinez.com/roofing-recovery-kit-thank-you` |
+| Live domain | GoHighLevel (hosts the live `$47` checkout and thank-you page) | `https://treymartinez.com`, checkout: `https://treymartinez.com/roofing-recovery-kit-checkout-9182`, thank-you: `https://treymartinez.com/roofing-recovery-kit-thank-you` |
 | New site preview | This repo, served by GitHub Pages | `https://createhouston.github.io/treymartinez-com/` |
 
 Preview pages:
