@@ -18,26 +18,6 @@ Preview pages:
 
 **`treymartinez.com` DNS is intentionally left pointing at GoHighLevel for now.** See the cutover checklist below before changing it.
 
-## Locked Positioning and Avatar (Trey's Marketing OS)
-
-- **Avatar:** `$1M to $5M` roofing companies with `2 to 8` sales reps or office staff that already generate or buy demand, but lose revenue between inquiry, estimate, and signed job (demand leakage).
-- **Lead line:** *"We help roofing owners turn the demand they already paid for into profitable sold jobs."*
-- **Never** lead with "marketing agency" or with software.
-- **Turn away:** companies under `$1M` in annual revenue, companies with no existing demand or lead flow, solo operators with no sales or office capacity, and buyers looking for a cheap, leads-only agency.
-
-## Offer Ladder
-
-One path, presented in this order:
-
-| Step | Offer | Price |
-|---|---|---|
-| 1 | Roofing Revenue Recovery Kit (72-hour measurable first win target) | `$47` |
-| 2 | Lead Conversion Vault | `$97` |
-| 3 | CREATE MARKETING Revenue OS | `$197/mo` |
-| 4 | Revenue Growth Blueprint (7-business-day Clarity Guarantee) | `$2,500` |
-| 5 | 6-Month Revenue Independence Program (45-Day Implementation and Capability-Transfer Guarantee) | `$15,000` |
-| 6 | Advisory | `$5,000/mo` |
-
 ## Refund Policy
 
 The `$47` Kit uses a **conditional 14-day refund**, aligned across the preview Kit page, the live checkout, and the delivery emails:
