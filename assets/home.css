@@ -197,3 +197,45 @@
  .h-logos .logo-eosera{max-width:94px}
  .h-logos .logo-blank-house{max-width:100px}
 }
+
+/* Client logos and seven client stories */
+.h-logos .logo-ari-blanc{max-width:180px}
+.h-logos .logo-tpma{max-width:180px}
+.h-stories{display:flex;flex-direction:column;gap:18px}
+.h-story-featured-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.h-story-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.h-story-rest>.h-story{flex:0 0 calc((100% - 36px) / 3);max-width:calc((100% - 36px) / 3)}
+.h-story-featured{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+.h-story-featured figcaption{display:flex;flex-direction:column;justify-content:center;padding:28px}
+.h-story-featured figcaption b{font-size:clamp(30px,3vw,42px)}
+.h-story-featured .h-role{font-size:16px}
+.h-story-featured .h-watch{display:block;margin-top:24px;color:#d0d0ca;font-size:15px;line-height:1.6}
+@media(min-width:801px){
+ .h-story-rest>.h-story:nth-last-child(-n+2){flex-basis:calc((100% - 18px) / 2);max-width:calc((100% - 18px) / 2);display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr)}
+ .h-story-rest>.h-story:nth-last-child(-n+2) figcaption{display:flex;flex-direction:column;justify-content:center;padding:28px}
+ .h-story-rest>.h-story:nth-last-child(-n+2) figcaption b{font-size:clamp(30px,3vw,42px)}
+ .h-story-rest>.h-story:nth-last-child(-n+2) .h-role{font-size:16px}
+}
+@media(max-width:1000px){
+ .h-story-featured{grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+ .h-story-featured figcaption{padding:18px}
+}
+@media(max-width:800px){
+ .h-stories,.h-story-featured-row,.h-story-rest{gap:12px}
+ .h-story-featured{display:block}
+ .h-story-featured figcaption{padding:18px}
+ .h-story-featured figcaption b{font-size:27px}
+ .h-story-featured .h-role{font-size:14px}
+ .h-story-featured .h-watch{display:none}
+ .h-story-rest>.h-story{flex-basis:calc((100% - 12px) / 2);max-width:calc((100% - 12px) / 2)}
+ .h-story-rest>.h-story:last-child{flex-basis:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr)}
+ .h-story-rest>.h-story:last-child figcaption{display:flex;flex-direction:column;justify-content:center;padding:24px}
+}
+@media(max-width:560px){
+ .h-logos .logo-ari-blanc,.h-logos .logo-tpma{max-width:165px}
+ .h-story-featured-row{grid-template-columns:minmax(0,1fr)}
+ .h-story-rest>.h-story,.h-story-rest>.h-story:last-child{display:block;flex:0 0 100%;max-width:100%}
+ .h-story-featured figcaption,.h-story-rest>.h-story:last-child figcaption{padding:13px 12px}
+ .h-story-featured figcaption b{font-size:22px}
+ .h-story-featured .h-role{font-size:12px}
+}
