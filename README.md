@@ -1,38 +1,36 @@
 # treymartinez-com
 
-Public source for the new **Trey Martinez** website. It is published as a preview on GitHub Pages while `treymartinez.com` stays on GoHighLevel.
+Public source for the **Trey Martinez** website. `treymartinez.com` is now live on GitHub Pages from this repo. The `$47` checkout and thank-you page stay on GoHighLevel at `pay.treymartinez.com`.
 
-## Live vs. Preview Split
+## Live Site
 
-| Surface | Where it lives today | URLs |
+| Surface | Where it lives | URLs |
 |---|---|---|
-| Live domain | GoHighLevel (hosts the live `$47` checkout and thank-you page) | `https://treymartinez.com`, checkout: `https://treymartinez.com/roofing-recovery-kit-checkout-9182`, thank-you: `https://treymartinez.com/roofing-recovery-kit-thank-you` |
-| New site preview | This repo, served by GitHub Pages | `https://createhouston.github.io/treymartinez-com/` |
+| Website | This repo, served by GitHub Pages | `https://treymartinez.com` |
+| `$47` checkout | GoHighLevel on `pay.treymartinez.com` | checkout: `https://pay.treymartinez.com/roofing-recovery-kit-checkout`, thank-you: `https://pay.treymartinez.com/roofing-recovery-kit-thank-you` |
 
-Preview pages:
+Public pages:
 
-- Home: `https://createhouston.github.io/treymartinez-com/`
-- Free Resources: `https://createhouston.github.io/treymartinez-com/free-resources/`
-- Roofing Revenue Recovery Kit: `https://createhouston.github.io/treymartinez-com/roofing-recovery-kit/` (its 3 buy buttons link to the live GoHighLevel checkout on `treymartinez.com`)
-- VSL: `https://createhouston.github.io/treymartinez-com/vsl/`
+- Home: `https://treymartinez.com/`
+- Free Resources: `https://treymartinez.com/free-resources/`
+- Roofing Revenue Recovery Kit: `https://treymartinez.com/roofing-recovery-kit/` (its 3 buy buttons link to the GoHighLevel checkout on `pay.treymartinez.com`)
+- VSL: `https://treymartinez.com/vsl/`
 
-**`treymartinez.com` DNS is intentionally left pointing at GoHighLevel for now.** See the cutover checklist below before changing it.
+The root `CNAME` file sets the GitHub Pages custom domain to `treymartinez.com`. The GitHub Pages preview URL `https://createhouston.github.io/treymartinez-com/` redirects to the custom domain once DNS points here.
 
 ## Refund Policy
 
-The `$47` Kit uses a **conditional 14-day refund**, aligned across the preview Kit page, the live checkout, and the delivery emails:
+The `$47` Kit uses a **conditional 14-day refund**, aligned across the Kit page, the live checkout, and the delivery emails:
 
 > Conditional 14-day refund: launch the kit and send 25+ compliant contacts within 14 days; if you get zero two-way responses, reply to your receipt email for a full refund.
 
 Do not publish "30-day refund" anywhere for the Kit.
 
-## Safe DNS Cutover Checklist (Do Not Flip Root DNS Directly)
+## DNS Notes
 
-The live `$47` checkout and thank-you page are served by GoHighLevel on `treymartinez.com`. Pointing the root domain at the new site before moving them would break the checkout link.
-
-1. Move the GoHighLevel `$47` checkout and thank-you funnel onto a subdomain (for example `pay.treymartinez.com`) and confirm both load there.
-2. Update the 3 buy buttons in `roofing-recovery-kit/index.html` to the new subdomain checkout URL, then publish and check each button.
-3. Point `treymartinez.com` and `www.treymartinez.com` to the new site, then verify HTTP 200 on every page and confirm the live checkout still works end to end.
+1. `pay.treymartinez.com` is a CNAME to `sites.ludicrous.cloud` and serves the GoHighLevel `$47` checkout and thank-you funnel.
+2. The 3 buy buttons in `roofing-recovery-kit/index.html` point to `https://pay.treymartinez.com/roofing-recovery-kit-checkout`.
+3. `treymartinez.com` and `www.treymartinez.com` should point at GitHub Pages. After DNS resolves, verify HTTP 200 on every public page and confirm the live checkout still works end to end.
 4. Reference: internal GoHighLevel funnel and workflow IDs are kept in the private `createhouston/create-skills` repo (`docs/treymartinez-system-map.md`).
 
 ## Repo Notes
