@@ -33,6 +33,30 @@
 .compliance{margin-top:36px;font-size:12.5px;line-height:1.6;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="../assets/brand-bridge.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '30322206404136143');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=30322206404136143&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof fbq === 'function') {
+    fbq('track', 'ViewContent', { content_name: 'Roofing Revenue Recovery Kit', content_type: 'product', value: 47, currency: 'USD' });
+    document.querySelectorAll('a[href*="pay.createmarketing.io"]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        fbq('track', 'InitiateCheckout', { content_name: 'Roofing Revenue Recovery Kit', value: 47, currency: 'USD' });
+      });
+    });
+  }
+});
+</script>
 </head>
 <body id="top">
 <div class="nav"><div class="nav-in">
