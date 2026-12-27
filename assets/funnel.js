@@ -1,10 +1,10 @@
 /* treymartinez.com free-resources funnel
    - Video slots: any .vslot[data-video-src]. Leave data-video-src="" until the video is hosted,
      then paste the URL (YouTube, Vimeo, Loom, Wistia or a direct .mp4) into that attribute.
-   - Opt-in modal on the LEAK / REVIVE / SKILLS download buttons, qualification split:
+   - Opt-in modal on the LEAK download button, qualification split:
        $50K+/mo  -> /confirmed/?asset=...
        Under $50K/mo -> /thank-you/?asset=...
-   - Confirmation pages read ?asset=leak|revive|skills and show the matching download. */
+   - Confirmation pages read ?asset=leak and show the matching download. Paid assets redirect to the paid kit. */
 
 /* ===== GHL inbound webhook (one-line hook) =====
    Paste the GoHighLevel inbound webhook URL between the quotes to send each opt-in to GHL.
@@ -21,31 +21,12 @@ var GHL_WEBHOOK_URL = "";
       blurb: "Yes/no questions that show where your leads and estimates are leaking before you spend another dollar on ads.",
       downloads: [{ label: "Download the audit (PDF)", href: "../assets/downloads/lead-leak-self-audit.pdf", file: "Lead-Leak-Self-Audit.pdf" }]
     },
-    revive: {
-      key: "revive", kw: "REVIVE", title: "Old Estimates Revival Playbook", kind: "Playbook · Keyword REVIVE",
-      thumb: "../assets/media/card-revive-3d-bold.webp",
-      blurb: "Restart conversations with homeowners who got your estimate and went quiet. Includes the Bonus Revenue OS Snapshot.",
-      downloads: [
-        { label: "Download the playbook (PDF)", href: "../assets/downloads/old-estimates-revival-playbook.pdf", file: "Old-Estimates-Revival-Playbook.pdf" },
-        { label: "Bonus: Revenue OS Snapshot", href: "https://affiliates.gohighlevel.com/?fp_ref=fitterdocs74&share=UAKhAaMtqiyqNJVUr5lp", external: true, ghost: true }
-      ]
-    },
     vsl: {
-      key: "vsl", kw: "", title: "Your Free Resources", kind: "LEAK · REVIVE · SKILLS",
+      key: "vsl", kw: "", title: "Your Free Resources", kind: "Free resources",
       thumb: "../assets/media/hero-bundle-3d-bold.webp",
-      blurb: "While you wait for the call, grab the free tools: the Lead-Leak Self-Audit, the Old Estimates Revival Playbook, and the Home-Service AI Skills Pack.",
+      blurb: "While you wait for the call, grab the free tools: the Lead-Leak Self-Audit, the Revenue Leak Calculator, and the 10-5-4 Content Matrix.",
       downloads: [{ label: "See all free resources", href: "../free-resources/" }]
     },
-    skills: {
-      key: "skills", kw: "SKILLS", title: "Home-Service AI Skills Pack", kind: "5 runnable AI skills · Keyword SKILLS",
-      thumb: "../assets/media/card-skills-3d-bold.webp",
-      blurb: "Five real skills your AI assistant can run, plus the Quick-Start guide and the public GitHub repo.",
-      downloads: [
-        { label: "Download the Quick-Start (PDF)", href: "../assets/downloads/home-service-ai-skills-quickstart.pdf", file: "Home-Service-AI-Skills-Quick-Start.pdf" },
-        { label: "Download the skills (ZIP)", href: "../assets/downloads/home-service-ai-skills.zip", file: "home-service-ai-skills.zip", ghost: true },
-        { label: "Open the GitHub repo", href: "https://github.com/createhouston/home-service-ai-skills", external: true, ghost: true }
-      ]
-    }
   };
 
   var TRACK_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id",
@@ -265,9 +246,7 @@ var GHL_WEBHOOK_URL = "";
 
   function initTriggers() {
     var map = [
-      ['#leak .cta a[href*="lead-leak-self-audit"]', "leak"],
-      ['#revive .cta a[href*="old-estimates-revival-playbook"]', "revive"],
-      ['#skills .cta a[href*="home-service-ai-skills"]', "skills"]
+      ['#leak .cta a[href*="lead-leak-self-audit"]', "leak"]
     ];
     document.querySelectorAll("[data-vsl-optin]").forEach(function (a) {
       a.addEventListener("click", function (e) {
@@ -294,6 +273,13 @@ var GHL_WEBHOOK_URL = "";
     var page = document.body.getAttribute("data-confirm-page");
     if (!page) return;
     var key = (new URLSearchParams(location.search).get("asset") || "").toLowerCase();
+    var stored = ""; try { stored = sessionStorage.getItem("tm_freebie_asset") || ""; } catch (e) {}
+    var paidKeys = ["revive", "skills"];
+    if (paidKeys.indexOf(key) !== -1 || (!ASSETS[key] && paidKeys.indexOf(stored) !== -1)) {
+      try { sessionStorage.removeItem("tm_freebie_asset"); } catch (e) {}
+      location.replace("../roofing-recovery-kit/");
+      return;
+    }
     if (!ASSETS[key]) { try { key = sessionStorage.getItem("tm_freebie_asset") || ""; } catch (e) {} }
     if (!ASSETS[key]) key = "leak";
     document.body.setAttribute("data-asset", key);
