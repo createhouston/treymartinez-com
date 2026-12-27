@@ -31,6 +31,15 @@
 .bump p{margin:0;color:#c9c9c4;font-size:14.5px;line-height:1.55}
 .bump .soon{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .compliance{margin-top:36px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.kit-mockup{margin:36px 0 0;padding:10px;border:1px solid var(--line);background:#121212;border-radius:22px;overflow:hidden}
+.kit-mockup img,.audit-mockup img{display:block;width:100%;height:auto;border-radius:13px}
+.kit-video{text-align:center;padding:30px 20px 24px;background:#121212;border:1px solid var(--line);border-radius:22px}
+.kit-video h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,38px);line-height:1;margin:0 0 22px;text-transform:uppercase;color:var(--ink)}
+.kit-video video{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:9/16;object-fit:contain;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:#0a0a0a}
+.audit-pack{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.bump .audit-pack h3{margin:0 0 14px;font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,34px);line-height:1;text-transform:uppercase;color:var(--ink)}
+.audit-mockup{margin:0;padding:8px;border:1px solid var(--line);background:#121212;border-radius:16px;overflow:hidden}
+@media(max-width:560px){.kit-mockup{margin-top:28px;padding:6px;border-radius:16px}.kit-mockup img{border-radius:10px}.kit-video{padding:24px 12px 14px}}
 </style>
 <link rel="stylesheet" href="../assets/brand-bridge.css">
 <!-- Meta Pixel Code -->
@@ -84,6 +93,18 @@ document.addEventListener('DOMContentLoaded', function() {
         <small>One-time payment. Your download link arrives by email.</small>
       </div>
 
+  <figure class="kit-mockup">
+    <img src="../assets/media/kit-47-hero.webp" alt="Roofing Revenue Recovery Kit with playbooks, implementation calendar, and Revival Reply Tracker" width="1600" height="1200" fetchpriority="high">
+  </figure>
+
+  <section class="kit-sec" id="overview" aria-labelledby="overview-h">
+    <div class="kit-video">
+      <p class="stack-k">Product overview</p>
+      <h2 id="overview-h">Watch the 60-Second Overview</h2>
+      <video controls playsinline preload="metadata" poster="../assets/media/kit-overview-poster.webp" width="720" height="1280" aria-label="Roofing Revenue Recovery Kit overview"><source src="../assets/media/kit-overview.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
   <section class="kit-sec" aria-labelledby="stack-h">
     <div class="sec-head"><div><span class="num">( What you get )</span><h2 id="stack-h">What you get for $47</h2></div><span class="meta">One-time</span></div>
     <p class="stack-k">Core kit: recover old estimates</p>
@@ -105,6 +126,13 @@ document.addEventListener('DOMContentLoaded', function() {
       <h3>Want this installed into your CRM instead of running it manually?</h3>
       <p>Get the importable CRM snapshot, pipeline stages, speed-to-lead workflow, estimate follow-up workflow, missed-call text-back, booking reminders, setup videos, field-mapping checklist, and a 14-day activation plan. Add it now for $97.</p>
       <span class="soon">Order bump preview. Available at checkout soon.</span>
+      <div class="audit-pack">
+        <p class="stack-k">Optional checkout add-on</p>
+        <h3>$27 Roofing Profit &amp; Ad-Audit Pack</h3>
+        <figure class="audit-mockup">
+          <img src="../assets/media/audit-pack-27-hero.webp" alt="Roofing Profit and Ad-Audit Pack with audit worksheets and Cost Per Sold Job Calculator" width="1600" height="1200" loading="lazy">
+        </figure>
+      </div>
     </div>
   </section>
 
